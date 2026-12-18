@@ -10,3 +10,7 @@ coverage/
 tsconfig.tsbuildinfo
 .tanstack/
 app/routeTree.gen.ts
+
+# Local dev editor state (seeded from demo/preview.demo.json on first run)
+twilight.preview.json
+twilight-preview-assets/

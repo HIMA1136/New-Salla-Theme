@@ -1,0 +1,140 @@
+{
+  "enabled": true,
+  "settings": {
+    "product_card_layout": "vertical",
+    "product_card_img_ratio": "auto",
+    "header_layout": "lite",
+    "enable_more_menu": true,
+    "header_show_store_info": false,
+    "header_store_info_home_only": true,
+    "header_is_sticky": false,
+    "topnav_is_dark": true,
+    "important_links": true,
+    "squar_photo_bg_image_size": "contain",
+    "vertical_fixed_products": false,
+    "is_more_button_enabled": false,
+    "footer_is_dark": true,
+    "product_show_breadcrumbs": true,
+    "product_index_show_breadcrumbs": true,
+    "enable_add_product_toast": true,
+    "notify_when_available_in_card": true,
+    "sticky_add_to_cart": true,
+    "product_options_collapsible": true,
+    "show_tags": true,
+    "slider_background_size": "contain",
+    "imageZoom": false,
+    "enable_scroll_animations": true,
+    "animation_style": "fade-up",
+    "card_hover_effect": true,
+    "enable_back_to_top": true,
+    "enable_scroll_progress": false,
+    "product_list_loading": "infinite"
+  },
+  "layout": [
+    {
+      "id": "demo-marquee",
+      "path": "announcement-marquee",
+      "fields": {
+        "items": [
+          {
+            "text": "شحن مجاني للطلبات فوق 200 ر.س"
+          },
+          {
+            "text": "خصم 10% على أول طلب"
+          },
+          {
+            "text": "استرجاع مجاني خلال 14 يوم"
+          }
+        ],
+        "background_color": "#111827",
+        "text_color": "#ffffff",
+        "speed": 30,
+        "pause_on_hover": true
+      }
+    },
+    {
+      "id": "demo-hero",
+      "path": "hero-banner",
+      "fields": {
+        "image": "https://placehold.co/1920x800/0e7490/ffffff/png?text=Hero",
+        "image_alt": "عروض الموسم الجديد",
+        "title": "اكتشف تشكيلة الموسم الجديد",
+        "subtitle": "منتجات مختارة بعناية، بجودة عالية وأسعار تنافسية.",
+        "button_text": "تسوق الآن",
+        "button_url": "/",
+        "second_button_text": "تعرف علينا",
+        "second_button_url": "/",
+        "overlay": 35,
+        "text_color": "#ffffff",
+        "align_center": false,
+        "tall": false,
+        "in_container": false,
+        "zoom_effect": true
+      }
+    },
+    {
+      "id": "demo-trust",
+      "path": "trust-badges",
+      "fields": {
+        "title": "لماذا نحن؟",
+        "items": [
+          {
+            "icon": "sicon-shipping-fast",
+            "title": "شحن سريع",
+            "text": "توصيل لجميع المدن"
+          },
+          {
+            "icon": "sicon-credit-card",
+            "title": "دفع آمن",
+            "text": "طرق دفع متعددة ومشفرة"
+          },
+          {
+            "icon": "sicon-refresh",
+            "title": "استرجاع سهل",
+            "text": "خلال 14 يوماً"
+          },
+          {
+            "icon": "sicon-headset",
+            "title": "دعم متواصل",
+            "text": "نرد على استفسارك بسرعة"
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo-countdown",
+      "path": "countdown-offer",
+      "fields": {
+        "title": "عرض لفترة محدودة",
+        "description": "خصم خاص على التشكيلة المختارة حتى نهاية العرض.",
+        "end_date": "2027-12-31T23:59",
+        "button_text": "استفد من العرض",
+        "button_url": "/",
+        "background_color": "#be123c",
+        "text_color": "#ffffff",
+        "hide_when_ended": true
+      }
+    },
+    {
+      "id": "demo-faq",
+      "path": "faq-accordion",
+      "fields": {
+        "title": "الأسئلة الشائعة",
+        "items": [
+          {
+            "question": "كم يستغرق التوصيل؟",
+            "answer": "من 2 إلى 5 أيام عمل حسب المدينة."
+          },
+          {
+            "question": "هل يمكن استرجاع المنتج؟",
+            "answer": "نعم خلال 14 يوماً من الاستلام."
+          },
+          {
+            "question": "ما طرق الدفع المتاحة؟",
+            "answer": "مدى، فيزا، ماستركارد، Apple Pay والدفع عند الاستلام."
+          }
+        ]
+      }
+    }
+  ]
+}

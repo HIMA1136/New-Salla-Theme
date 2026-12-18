@@ -2,6 +2,14 @@ import { defineConfig } from 'vite';
 import { twilightReact } from '@salla.sa/twilight-theme-engine/vite';
 import { visualizer } from 'rollup-plugin-visualizer';
 import path from 'path';
+import fs from 'node:fs';
+
+// First run: seed the local dev editor with the demo home page (demo/preview.demo.json).
+// `twilight.preview.json` is the editor's own, gitignored save file, so later edits stay local;
+// delete it to get the demo back.
+const previewFile = path.resolve(import.meta.dirname, 'twilight.preview.json');
+const demoFile = path.resolve(import.meta.dirname, 'demo/preview.demo.json');
+if (!fs.existsSync(previewFile) && fs.existsSync(demoFile)) fs.copyFileSync(demoFile, previewFile);
 
 export default defineConfig(async () => ({
   plugins: [
