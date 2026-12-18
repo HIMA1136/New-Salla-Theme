@@ -193,3 +193,11 @@
 .s-block--countdown { contain-intrinsic-size: auto 150px; }
 .countdown { min-height: 120px; }
 .hero__bg { aspect-ratio: 12 / 5; }
+
+// ---- Editor overrides: variant / visibility (see blockRegistry guard) ----
+.bv--card { margin-block: 1rem; border-radius: var(--ui-radius, 1rem); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); overflow: hidden; background: var(--card-bg, #fff); }
+.bv--accent { background: var(--color-primary); color: var(--color-primary-reverse, #fff); }
+.bv--accent .trust__icon, .bv--accent .faq__q::after { color: currentColor; }
+.bv--minimal :is(.trust__item, .faq__item) { box-shadow: none; border: 0; background: transparent; }
+.bvis--desktop { @media (max-width: 767px) { display: none; } }
+.bvis--mobile { @media (min-width: 768px) { display: none; } }

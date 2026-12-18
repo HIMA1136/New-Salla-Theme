@@ -880,6 +880,94 @@
           "icon": "sicon-color-palette",
           "value": "#ffffff",
           "required": false
+        },
+        {
+          "id": "page_blocks.variant",
+          "key": "c397f1fe-6a6c-4914-8bfc-478e4706573c",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "شكل القسم (Override)",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "افتراضي",
+              "value": "default",
+              "key": "page_blocks.variant-default"
+            }
+          ],
+          "options": [
+            {
+              "label": "افتراضي",
+              "value": "default",
+              "key": "page_blocks.variant-default"
+            },
+            {
+              "label": "بطاقة بحواف وظل",
+              "value": "card",
+              "key": "page_blocks.variant-card"
+            },
+            {
+              "label": "خلفية بلون الثيم",
+              "value": "accent",
+              "key": "page_blocks.variant-accent"
+            },
+            {
+              "label": "بسيط بدون زخرفة",
+              "value": "minimal",
+              "key": "page_blocks.variant-minimal"
+            }
+          ]
+        },
+        {
+          "id": "page_blocks.visibility",
+          "key": "7d002e89-59f4-4b7b-8a75-f124fc8fe047",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "الظهور",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "كل الأجهزة",
+              "value": "all",
+              "key": "page_blocks.visibility-all"
+            }
+          ],
+          "options": [
+            {
+              "label": "كل الأجهزة",
+              "value": "all",
+              "key": "page_blocks.visibility-all"
+            },
+            {
+              "label": "الكمبيوتر فقط",
+              "value": "desktop",
+              "key": "page_blocks.visibility-desktop"
+            },
+            {
+              "label": "الجوال فقط",
+              "value": "mobile",
+              "key": "page_blocks.visibility-mobile"
+            },
+            {
+              "label": "مخفي",
+              "value": "hidden",
+              "key": "page_blocks.visibility-hidden"
+            }
+          ]
+        },
+        {
+          "id": "page_blocks.custom_css",
+          "key": "b10ca6af-4478-44f3-866b-5381cfa40610",
+          "type": "string",
+          "format": "textarea",
+          "label": "CSS مخصص (كود Override)",
+          "icon": "sicon-code",
+          "value": null,
+          "required": false
         }
       ],
       "required": false,
@@ -2755,6 +2843,94 @@
           "value": true,
           "selected": true,
           "required": false
+        },
+        {
+          "id": "variant",
+          "key": "aa7ac8cd-5e0a-4993-8177-746279cc00d2",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "شكل القسم (Override)",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "افتراضي",
+              "value": "default",
+              "key": "variant-default"
+            }
+          ],
+          "options": [
+            {
+              "label": "افتراضي",
+              "value": "default",
+              "key": "variant-default"
+            },
+            {
+              "label": "بطاقة بحواف وظل",
+              "value": "card",
+              "key": "variant-card"
+            },
+            {
+              "label": "خلفية بلون الثيم",
+              "value": "accent",
+              "key": "variant-accent"
+            },
+            {
+              "label": "بسيط بدون زخرفة",
+              "value": "minimal",
+              "key": "variant-minimal"
+            }
+          ]
+        },
+        {
+          "id": "visibility",
+          "key": "f79b1d64-a8d8-402b-86d7-97765a6a1fe4",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "الظهور",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "كل الأجهزة",
+              "value": "all",
+              "key": "visibility-all"
+            }
+          ],
+          "options": [
+            {
+              "label": "كل الأجهزة",
+              "value": "all",
+              "key": "visibility-all"
+            },
+            {
+              "label": "الكمبيوتر فقط",
+              "value": "desktop",
+              "key": "visibility-desktop"
+            },
+            {
+              "label": "الجوال فقط",
+              "value": "mobile",
+              "key": "visibility-mobile"
+            },
+            {
+              "label": "مخفي",
+              "value": "hidden",
+              "key": "visibility-hidden"
+            }
+          ]
+        },
+        {
+          "id": "custom_css",
+          "key": "c7a628cb-a22e-48eb-87b5-f5c6ae2a266a",
+          "type": "string",
+          "format": "textarea",
+          "label": "CSS مخصص (كود Override)",
+          "icon": "sicon-code",
+          "value": null,
+          "required": false
         }
       ]
     },
@@ -2906,6 +3082,94 @@
           "value": true,
           "selected": true,
           "required": false
+        },
+        {
+          "id": "variant",
+          "key": "aa7ac8cd-5e0a-4993-8177-746279cc00d2",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "شكل القسم (Override)",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "افتراضي",
+              "value": "default",
+              "key": "variant-default"
+            }
+          ],
+          "options": [
+            {
+              "label": "افتراضي",
+              "value": "default",
+              "key": "variant-default"
+            },
+            {
+              "label": "بطاقة بحواف وظل",
+              "value": "card",
+              "key": "variant-card"
+            },
+            {
+              "label": "خلفية بلون الثيم",
+              "value": "accent",
+              "key": "variant-accent"
+            },
+            {
+              "label": "بسيط بدون زخرفة",
+              "value": "minimal",
+              "key": "variant-minimal"
+            }
+          ]
+        },
+        {
+          "id": "visibility",
+          "key": "f79b1d64-a8d8-402b-86d7-97765a6a1fe4",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "الظهور",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "كل الأجهزة",
+              "value": "all",
+              "key": "visibility-all"
+            }
+          ],
+          "options": [
+            {
+              "label": "كل الأجهزة",
+              "value": "all",
+              "key": "visibility-all"
+            },
+            {
+              "label": "الكمبيوتر فقط",
+              "value": "desktop",
+              "key": "visibility-desktop"
+            },
+            {
+              "label": "الجوال فقط",
+              "value": "mobile",
+              "key": "visibility-mobile"
+            },
+            {
+              "label": "مخفي",
+              "value": "hidden",
+              "key": "visibility-hidden"
+            }
+          ]
+        },
+        {
+          "id": "custom_css",
+          "key": "c7a628cb-a22e-48eb-87b5-f5c6ae2a266a",
+          "type": "string",
+          "format": "textarea",
+          "label": "CSS مخصص (كود Override)",
+          "icon": "sicon-code",
+          "value": null,
+          "required": false
         }
       ]
     },
@@ -2996,6 +3260,94 @@
           "value": true,
           "selected": true,
           "required": false
+        },
+        {
+          "id": "variant",
+          "key": "aa7ac8cd-5e0a-4993-8177-746279cc00d2",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "شكل القسم (Override)",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "افتراضي",
+              "value": "default",
+              "key": "variant-default"
+            }
+          ],
+          "options": [
+            {
+              "label": "افتراضي",
+              "value": "default",
+              "key": "variant-default"
+            },
+            {
+              "label": "بطاقة بحواف وظل",
+              "value": "card",
+              "key": "variant-card"
+            },
+            {
+              "label": "خلفية بلون الثيم",
+              "value": "accent",
+              "key": "variant-accent"
+            },
+            {
+              "label": "بسيط بدون زخرفة",
+              "value": "minimal",
+              "key": "variant-minimal"
+            }
+          ]
+        },
+        {
+          "id": "visibility",
+          "key": "f79b1d64-a8d8-402b-86d7-97765a6a1fe4",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "الظهور",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "كل الأجهزة",
+              "value": "all",
+              "key": "visibility-all"
+            }
+          ],
+          "options": [
+            {
+              "label": "كل الأجهزة",
+              "value": "all",
+              "key": "visibility-all"
+            },
+            {
+              "label": "الكمبيوتر فقط",
+              "value": "desktop",
+              "key": "visibility-desktop"
+            },
+            {
+              "label": "الجوال فقط",
+              "value": "mobile",
+              "key": "visibility-mobile"
+            },
+            {
+              "label": "مخفي",
+              "value": "hidden",
+              "key": "visibility-hidden"
+            }
+          ]
+        },
+        {
+          "id": "custom_css",
+          "key": "c7a628cb-a22e-48eb-87b5-f5c6ae2a266a",
+          "type": "string",
+          "format": "textarea",
+          "label": "CSS مخصص (كود Override)",
+          "icon": "sicon-code",
+          "value": null,
+          "required": false
         }
       ]
     },
@@ -3085,6 +3437,94 @@
           "required": false,
           "minLength": 1,
           "maxLength": 8
+        },
+        {
+          "id": "variant",
+          "key": "aa7ac8cd-5e0a-4993-8177-746279cc00d2",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "شكل القسم (Override)",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "افتراضي",
+              "value": "default",
+              "key": "variant-default"
+            }
+          ],
+          "options": [
+            {
+              "label": "افتراضي",
+              "value": "default",
+              "key": "variant-default"
+            },
+            {
+              "label": "بطاقة بحواف وظل",
+              "value": "card",
+              "key": "variant-card"
+            },
+            {
+              "label": "خلفية بلون الثيم",
+              "value": "accent",
+              "key": "variant-accent"
+            },
+            {
+              "label": "بسيط بدون زخرفة",
+              "value": "minimal",
+              "key": "variant-minimal"
+            }
+          ]
+        },
+        {
+          "id": "visibility",
+          "key": "f79b1d64-a8d8-402b-86d7-97765a6a1fe4",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "الظهور",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "كل الأجهزة",
+              "value": "all",
+              "key": "visibility-all"
+            }
+          ],
+          "options": [
+            {
+              "label": "كل الأجهزة",
+              "value": "all",
+              "key": "visibility-all"
+            },
+            {
+              "label": "الكمبيوتر فقط",
+              "value": "desktop",
+              "key": "visibility-desktop"
+            },
+            {
+              "label": "الجوال فقط",
+              "value": "mobile",
+              "key": "visibility-mobile"
+            },
+            {
+              "label": "مخفي",
+              "value": "hidden",
+              "key": "visibility-hidden"
+            }
+          ]
+        },
+        {
+          "id": "custom_css",
+          "key": "c7a628cb-a22e-48eb-87b5-f5c6ae2a266a",
+          "type": "string",
+          "format": "textarea",
+          "label": "CSS مخصص (كود Override)",
+          "icon": "sicon-code",
+          "value": null,
+          "required": false
         }
       ]
     },
@@ -3152,6 +3592,94 @@
           "required": false,
           "minLength": 1,
           "maxLength": 20
+        },
+        {
+          "id": "variant",
+          "key": "aa7ac8cd-5e0a-4993-8177-746279cc00d2",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "شكل القسم (Override)",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "افتراضي",
+              "value": "default",
+              "key": "variant-default"
+            }
+          ],
+          "options": [
+            {
+              "label": "افتراضي",
+              "value": "default",
+              "key": "variant-default"
+            },
+            {
+              "label": "بطاقة بحواف وظل",
+              "value": "card",
+              "key": "variant-card"
+            },
+            {
+              "label": "خلفية بلون الثيم",
+              "value": "accent",
+              "key": "variant-accent"
+            },
+            {
+              "label": "بسيط بدون زخرفة",
+              "value": "minimal",
+              "key": "variant-minimal"
+            }
+          ]
+        },
+        {
+          "id": "visibility",
+          "key": "f79b1d64-a8d8-402b-86d7-97765a6a1fe4",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "الظهور",
+          "source": "Manual",
+          "required": false,
+          "selected": [
+            {
+              "label": "كل الأجهزة",
+              "value": "all",
+              "key": "visibility-all"
+            }
+          ],
+          "options": [
+            {
+              "label": "كل الأجهزة",
+              "value": "all",
+              "key": "visibility-all"
+            },
+            {
+              "label": "الكمبيوتر فقط",
+              "value": "desktop",
+              "key": "visibility-desktop"
+            },
+            {
+              "label": "الجوال فقط",
+              "value": "mobile",
+              "key": "visibility-mobile"
+            },
+            {
+              "label": "مخفي",
+              "value": "hidden",
+              "key": "visibility-hidden"
+            }
+          ]
+        },
+        {
+          "id": "custom_css",
+          "key": "c7a628cb-a22e-48eb-87b5-f5c6ae2a266a",
+          "type": "string",
+          "format": "textarea",
+          "label": "CSS مخصص (كود Override)",
+          "icon": "sicon-code",
+          "value": null,
+          "required": false
         }
       ]
     }

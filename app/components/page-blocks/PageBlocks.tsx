@@ -30,6 +30,9 @@ function toBlockData(type: PageBlockType, row: Row): Record<string, unknown> {
     button_url: get(row, 'button_url'),
     background_color: get(row, 'background_color') || undefined,
     text_color: get(row, 'text_color') || undefined,
+    variant: get(row, 'variant'),
+    visibility: get(row, 'visibility'),
+    custom_css: get(row, 'custom_css'),
   };
   switch (type) {
     case 'marquee':
