@@ -627,6 +627,264 @@
           "key": "corner-style-round"
         }
       ]
+    },
+    {
+      "type": "static",
+      "id": "static-line-pb",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label-pb",
+      "variant": "h6",
+      "value": "<div class='rounded-lg' style='background-color:#21636d;display:flex;justify-content:center;padding:15px;margin-bottom:20px'><h6 style='color:#fff;font-size:15px;font-weight:bold'>عناصر إضافية لكل الصفحات</h6></div>"
+    },
+    {
+      "id": "page_blocks",
+      "key": "1800a353-5b24-4c99-978e-d99d691d4c65",
+      "type": "collection",
+      "format": "collection",
+      "label": "عناصر الصفحات",
+      "description": "أضف عناصر (بانر، مميزات، أسئلة...) في أعلى أو أسفل السلة والمنتج والمدونة وغيرها. رتّبها بالأسهم.",
+      "item_label": "عنصر",
+      "icon": "sicon-list-add",
+      "value": [],
+      "fields": [
+        {
+          "id": "page_blocks.page",
+          "key": "ede40e48-dea6-48a4-ad97-735f9b5a9653",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "الصفحة",
+          "source": "Manual",
+          "required": true,
+          "selected": [
+            {
+              "label": "السلة",
+              "value": "cart",
+              "key": "page-cart"
+            }
+          ],
+          "options": [
+            {
+              "label": "السلة",
+              "value": "cart",
+              "key": "page-cart"
+            },
+            {
+              "label": "صفحة المنتج",
+              "value": "product",
+              "key": "page-product"
+            },
+            {
+              "label": "قوائم المنتجات والتصنيفات",
+              "value": "products",
+              "key": "page-products"
+            },
+            {
+              "label": "المدونة",
+              "value": "blog",
+              "key": "page-blog"
+            },
+            {
+              "label": "الماركات",
+              "value": "brands",
+              "key": "page-brands"
+            },
+            {
+              "label": "صفحة الشكر",
+              "value": "thankyou",
+              "key": "page-thankyou"
+            },
+            {
+              "label": "برنامج الولاء",
+              "value": "loyalty",
+              "key": "page-loyalty"
+            },
+            {
+              "label": "صفحة 404",
+              "value": "notfound",
+              "key": "page-notfound"
+            }
+          ]
+        },
+        {
+          "id": "page_blocks.position",
+          "key": "a42f81ee-d89c-451f-9619-9d0d62cd68fd",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "مكان العنصر في الصفحة",
+          "source": "Manual",
+          "required": true,
+          "selected": [
+            {
+              "label": "أعلى الصفحة",
+              "value": "top",
+              "key": "position-top"
+            }
+          ],
+          "options": [
+            {
+              "label": "أعلى الصفحة",
+              "value": "top",
+              "key": "position-top"
+            },
+            {
+              "label": "أسفل الصفحة",
+              "value": "bottom",
+              "key": "position-bottom"
+            }
+          ]
+        },
+        {
+          "id": "page_blocks.type",
+          "key": "46f672fa-e484-4ce1-8d05-822c157d4246",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "نوع العنصر",
+          "source": "Manual",
+          "required": true,
+          "selected": [
+            {
+              "label": "مميزات المتجر",
+              "value": "trust",
+              "key": "type-trust"
+            }
+          ],
+          "options": [
+            {
+              "label": "شريط إعلانات متحرك",
+              "value": "marquee",
+              "key": "type-marquee"
+            },
+            {
+              "label": "بانر رئيسي",
+              "value": "hero",
+              "key": "type-hero"
+            },
+            {
+              "label": "عرض بعدّاد تنازلي",
+              "value": "countdown",
+              "key": "type-countdown"
+            },
+            {
+              "label": "مميزات المتجر",
+              "value": "trust",
+              "key": "type-trust"
+            },
+            {
+              "label": "الأسئلة الشائعة",
+              "value": "faq",
+              "key": "type-faq"
+            }
+          ]
+        },
+        {
+          "id": "page_blocks.title",
+          "key": "e9b6578e-48fb-494f-8289-2b31f213d1a2",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "page_blocks.description",
+          "key": "7196b9ad-5c09-4c81-8961-8259b3288026",
+          "type": "string",
+          "format": "textarea",
+          "label": "الوصف / النص الفرعي",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "page_blocks.lines",
+          "key": "40735ad9-ff83-4c43-bf06-0df5d68e000c",
+          "type": "string",
+          "format": "textarea",
+          "label": "القائمة (سطر لكل عنصر)",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false,
+          "description": "شريط الإعلانات: نص في كل سطر. المميزات: أيقونة | عنوان | وصف. الأسئلة: السؤال | الإجابة."
+        },
+        {
+          "id": "page_blocks.image",
+          "key": "8d6a56e5-97bb-45b6-8ee3-736b74e6837f",
+          "type": "string",
+          "format": "image",
+          "label": "صورة الخلفية (للبانر)",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": false,
+          "required": false
+        },
+        {
+          "id": "page_blocks.button_text",
+          "key": "642a06cf-c297-4577-b0ab-75c5630891d9",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "page_blocks.button_url",
+          "key": "1fa9e20f-f98f-4e13-b388-92c9d98a6004",
+          "type": "string",
+          "format": "url",
+          "label": "رابط الزر",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": false,
+          "required": false
+        },
+        {
+          "id": "page_blocks.end_date",
+          "key": "b153d363-a46d-4068-bec1-89574682b45c",
+          "type": "string",
+          "format": "text",
+          "label": "تاريخ انتهاء العرض (2027-12-31T23:59)",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": false,
+          "required": false
+        },
+        {
+          "id": "page_blocks.background_color",
+          "key": "176b52f9-8ee2-47c2-bf59-2499b25b63d9",
+          "type": "string",
+          "format": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-color-palette",
+          "value": "#111827",
+          "required": false
+        },
+        {
+          "id": "page_blocks.text_color",
+          "key": "b4a13b8a-dc40-4ade-bf74-fba0a06f2fb7",
+          "type": "string",
+          "format": "color",
+          "label": "لون النص",
+          "icon": "sicon-color-palette",
+          "value": "#ffffff",
+          "required": false
+        }
+      ],
+      "required": false,
+      "minLength": 0,
+      "maxLength": 20
     }
   ],
   "components": [

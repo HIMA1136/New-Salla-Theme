@@ -28,7 +28,23 @@
     "card_hover_effect": true,
     "enable_back_to_top": true,
     "enable_scroll_progress": false,
-    "product_list_loading": "infinite"
+    "product_list_loading": "infinite",
+    "page_blocks": [
+      {
+        "page_blocks.page": "cart",
+        "page_blocks.position": "top",
+        "page_blocks.type": "trust",
+        "page_blocks.title": "",
+        "page_blocks.lines": "sicon-shipping-fast | شحن سريع | توصيل لجميع المدن\nsicon-credit-card | دفع آمن | طرق دفع متعددة\nsicon-refresh | استرجاع سهل | خلال 14 يوماً"
+      },
+      {
+        "page_blocks.page": "product",
+        "page_blocks.position": "bottom",
+        "page_blocks.type": "faq",
+        "page_blocks.title": "أسئلة حول المنتج",
+        "page_blocks.lines": "كم يستغرق التوصيل؟ | من 2 إلى 5 أيام عمل.\nهل يمكن الاسترجاع؟ | نعم خلال 14 يوماً."
+      }
+    ]
   },
   "layout": [
     {

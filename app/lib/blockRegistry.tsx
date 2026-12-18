@@ -70,3 +70,9 @@ export function homeBlockConfigs(): Record<string, BlockConfig> {
     [...entries].filter(([, v]) => v.config).map(([k, v]) => [k, v.config as BlockConfig])
   );
 }
+
+/** The (possibly overridden) component registered for a block key, for rendering a block outside the home page. */
+export function getBlockComponent(key: string): BlockComponent | undefined {
+  const entry = entries.get(key);
+  return entry ? guard(key, entry.component) : undefined;
+}

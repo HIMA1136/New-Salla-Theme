@@ -3,6 +3,7 @@ import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { AddProductToast } from '../components/cart';
 import { DigitalFilesSettings } from '../components/product';
 import { ThemeEffects } from '../components/effects/ThemeEffects';
+import { PageBlocks, pageBlockSlots } from '../components/page-blocks/PageBlocks';
 
 export function registerThemeHooks() {
   // Register AddProductToast at body:end hook slot. Default on (twilight.json
@@ -19,6 +20,11 @@ export function registerThemeHooks() {
 
   // Scroll-reveal, card hover, progress bar and back-to-top (all merchant settings).
   hookRegistry.register(HookName.BODY_END, () => <ThemeEffects />, 60);
+
+  // Merchant-placed blocks (`page_blocks` setting) at the top and bottom of every page.
+  for (const { slot, page, position } of pageBlockSlots) {
+    hookRegistry.register(slot as HookName, () => <PageBlocks page={page} position={position} />, 40);
+  }
 
   // Register DigitalFilesSettings at product:single.description hook slot
   // Receives product from ProductDetails via context prop
