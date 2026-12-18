@@ -1,18 +1,28 @@
 /* Merchant-controlled effects (see components/effects/ThemeEffects.tsx). */
 
-/* Scroll reveal: only hidden once JS has tagged the block as "out". */
-[data-reveal]:not([data-reveal='off']) [data-reveal-state='out'] {
-  opacity: 0;
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-[data-reveal='fade-up'] [data-reveal-state='out'] { transform: translateY(32px); }
-[data-reveal='zoom'] [data-reveal-state='out'] { transform: scale(0.94); }
-[data-reveal='slide'] [data-reveal-state='out'] { transform: translateX(-40px); }
-[dir='rtl'] [data-reveal='slide'] [data-reveal-state='out'] { transform: translateX(40px); }
-[data-reveal]:not([data-reveal='off']) [data-reveal-state='in'] {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+/* Scroll reveal: CSS scroll-driven animation, no script. A block already on screen at load
+   is past the animation range, so it never flashes; browsers without support show blocks as-is. */
+@keyframes reveal-fade-up { from { opacity: 0; transform: translateY(32px); } }
+@keyframes reveal-fade { from { opacity: 0; } }
+@keyframes reveal-zoom { from { opacity: 0; transform: scale(0.94); } }
+@keyframes reveal-slide { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes reveal-slide-rtl { from { opacity: 0; transform: translateX(40px); } }
+
+@supports (animation-timeline: view()) {
+  [data-reveal='fade-up'] .s-block,
+  [data-reveal='fade'] .s-block,
+  [data-reveal='zoom'] .s-block,
+  [data-reveal='slide'] .s-block {
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+  [data-reveal='fade-up'] .s-block { animation-name: reveal-fade-up; }
+  [data-reveal='fade'] .s-block { animation-name: reveal-fade; }
+  [data-reveal='zoom'] .s-block { animation-name: reveal-zoom; }
+  [data-reveal='slide'] .s-block { animation-name: reveal-slide; }
+  [dir='rtl'][data-reveal='slide'] .s-block { animation-name: reveal-slide-rtl; }
 }
 
 /* Card hover lift */
@@ -61,5 +71,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal-state] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  [data-reveal] .s-block { animation: none !important; }
 }
