@@ -29,6 +29,7 @@ import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
 import { useProductCardLayout } from '../../hooks/useProductCardLayout';
 import { useScrollDirection } from '../../hooks/useScrollDirection';
 import { dispatchProductsFetched } from '../../lib/productsFetched';
+import { dropdownValue } from '../../lib/blockData';
 import {
   ChevronDownIcon,
   DashboardSquare01Icon,
@@ -318,6 +319,12 @@ function CatalogGrid({
 }) {
   const { t } = useTranslation();
   const location = useLocation();
+  // Merchant setting `product_list_loading`: auto-load on scroll (default) or a "load more" button.
+  const { theme } = useTwilight();
+  const loadMode = dropdownValue(
+    (theme?.settings as Record<string, unknown> | undefined)?.product_list_loading,
+    'infinite'
+  );
 
   return (
     <div className={filtersVisible ? 'md:grid md:grid-cols-[288px_1fr] gap-8' : ''}>
@@ -359,7 +366,7 @@ function CatalogGrid({
               resetKey={`${listKey}-${selectedSort}-${view}`}
               items={products}
               loader={loader}
-              mode={pagination?.next ? 'infinite' : 'static'}
+              mode={pagination?.next ? (loadMode === 'button' ? 'button' : 'infinite') : 'static'}
               pageUrl={location.pathname + location.searchStr}
               className="s-products-list flex-1 min-w-0"
               itemsClassName={`s-products-list-wrapper ${listLayoutClass}${filtersVisible ? ' s-products-list-with-filters' : ''}${wideGridClass}`}

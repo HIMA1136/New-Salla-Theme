@@ -565,6 +565,35 @@
       "value": false,
       "selected": false,
       "required": false
+    },
+    {
+      "id": "product_list_loading",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "طريقة تحميل المنتجات في صفحات القوائم",
+      "description": "التحميل التلقائي عند التمرير (الافتراضي)، أو زر «عرض المزيد» يتحكم فيه الزائر.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "تحميل تلقائي عند التمرير",
+          "value": "infinite",
+          "key": "product-list-loading-infinite"
+        }
+      ],
+      "options": [
+        {
+          "label": "تحميل تلقائي عند التمرير",
+          "value": "infinite",
+          "key": "product-list-loading-infinite"
+        },
+        {
+          "label": "زر «عرض المزيد»",
+          "value": "button",
+          "key": "product-list-loading-button"
+        }
+      ]
     }
   ],
   "components": [
