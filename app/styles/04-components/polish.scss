@@ -1,0 +1,59 @@
+/* Visual polish. Colours come from the merchant's scheme (ColorSchemeStyle.tsx);
+   only colour, radius, shadow and transform change here, never box sizes, so the page cannot shift. */
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+:focus-visible {
+  outline: 2px solid var(--accent, var(--color-primary));
+  outline-offset: 2px;
+}
+
+/* Product card */
+.s-product-card-entry {
+  border-radius: var(--ui-radius, 16px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09);
+  }
+  .s-product-card-image { overflow: hidden; }
+  .s-product-card-image img { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  &:hover .s-product-card-image img { transform: scale(1.06); }
+  .s-product-card-promotion-title {
+    background: var(--accent, var(--color-primary));
+    color: #111;
+    font-weight: 700;
+    border-radius: 999px;
+  }
+  .s-product-card-sale-price h4,
+  .s-product-card-price { color: var(--color-primary); font-weight: 800; }
+  .s-product-card-content-title a { font-weight: 700; transition: color 0.2s ease; }
+  .s-product-card-content-title a:hover { color: var(--color-primary); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-product-card-entry .s-product-card-image img { transition: none; }
+  .s-product-card-entry:hover .s-product-card-image img { transform: none; }
+}
+
+/* Section titles: accent bar drawn under the heading without adding height */
+.s-block__title h2 { position: relative; }
+.s-block__title h2::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -0.55rem;
+  width: 2.5rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent, var(--color-primary));
+}
+.s-block__display-all { transition: color 0.2s ease, gap 0.2s ease; }
+.s-block__display-all:hover { color: var(--color-primary); gap: 0.65rem; }
+
+/* New blocks follow the scheme and corner style */
+.hero, .countdown, .trust__item, .faq__item { border-radius: var(--ui-radius, 16px); }
+.hero__btn--solid { background: var(--accent, var(--color-primary)); color: #111; }

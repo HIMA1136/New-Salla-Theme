@@ -6,6 +6,7 @@ import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useUser } from '@salla.sa/twilight-theme-engine/hooks/useUser';
 import { Footer } from './Footer';
+import { ColorSchemeStyle } from './ColorSchemeStyle';
 import { Header } from './Header';
 import { ImportantLinksSheet } from './ImportantLinksSheet';
 import { MobileAccountSheet } from './MobileAccountSheet';
@@ -166,6 +167,7 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
 
   return (
     <>
+      <ColorSchemeStyle />
       <div
         className={`app-inner flex flex-col min-h-full product-card-img--${imgRatio}${squarePhotos}`}
         suppressHydrationWarning

@@ -594,6 +594,39 @@
           "key": "product-list-loading-button"
         }
       ]
+    },
+    {
+      "id": "corner_style",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "شكل زوايا البطاقات والأزرار",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "ناعمة",
+          "value": "soft",
+          "key": "corner-style-soft"
+        }
+      ],
+      "options": [
+        {
+          "label": "ناعمة",
+          "value": "soft",
+          "key": "corner-style-soft"
+        },
+        {
+          "label": "حادة",
+          "value": "sharp",
+          "key": "corner-style-sharp"
+        },
+        {
+          "label": "دائرية",
+          "value": "round",
+          "key": "corner-style-round"
+        }
+      ]
     }
   ],
   "components": [
@@ -2869,5 +2902,112 @@
   "description": {
     "ar": "مجموعة كبيرة من المزايا لدعم تجارتك وتقديم تجربة تسوق مثيرة لعملائك",
     "en": "A wide range of features to support your business and provide an exciting shopping experience for your customers"
+  },
+  "identity": {
+    "colors": {
+      "fields": [
+        {
+          "id": "accent",
+          "type": "string",
+          "format": "color",
+          "label": "لون التمييز (الشارات والخطوط)",
+          "value": "#f59e0b"
+        },
+        {
+          "id": "page_bg",
+          "type": "string",
+          "format": "color",
+          "label": "خلفية الصفحة",
+          "value": "#ffffff"
+        },
+        {
+          "id": "card_bg",
+          "type": "string",
+          "format": "color",
+          "label": "خلفية البطاقات",
+          "value": "#ffffff"
+        },
+        {
+          "id": "heading_color",
+          "type": "string",
+          "format": "color",
+          "label": "لون العناوين",
+          "value": "#231f1e"
+        },
+        {
+          "id": "text_color",
+          "type": "string",
+          "format": "color",
+          "label": "لون النصوص",
+          "value": "#7c8082"
+        }
+      ],
+      "values": [
+        {
+          "id": "classic",
+          "name": {
+            "ar": "كلاسيك",
+            "en": "Classic"
+          },
+          "colors": {}
+        },
+        {
+          "id": "sand",
+          "name": {
+            "ar": "رمال دافئة",
+            "en": "Warm Sand"
+          },
+          "colors": {
+            "primary": "#b45309",
+            "accent": "#f59e0b",
+            "page_bg": "#fffaf2",
+            "heading_color": "#431407",
+            "text_color": "#78716c"
+          }
+        },
+        {
+          "id": "ocean",
+          "name": {
+            "ar": "محيط",
+            "en": "Ocean"
+          },
+          "colors": {
+            "primary": "#0e7490",
+            "accent": "#22d3ee",
+            "page_bg": "#f3fbfd",
+            "heading_color": "#083344",
+            "text_color": "#64748b"
+          }
+        },
+        {
+          "id": "rose",
+          "name": {
+            "ar": "وردي",
+            "en": "Rose"
+          },
+          "colors": {
+            "primary": "#be185d",
+            "accent": "#f9a8d4",
+            "page_bg": "#fff6f9",
+            "heading_color": "#500724",
+            "text_color": "#78716c"
+          }
+        },
+        {
+          "id": "forest",
+          "name": {
+            "ar": "غابة",
+            "en": "Forest"
+          },
+          "colors": {
+            "primary": "#166534",
+            "accent": "#a3e635",
+            "page_bg": "#f5faf5",
+            "heading_color": "#052e16",
+            "text_color": "#6b7280"
+          }
+        }
+      ]
+    }
   }
 }
