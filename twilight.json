@@ -474,6 +474,97 @@
       "required": false,
       "value": false,
       "selected": false
+    },
+    {
+      "type": "static",
+      "id": "static-line-fx",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label-fx",
+      "variant": "h6",
+      "value": "<div class='rounded-lg' style='background-color:#21636d;display:flex;justify-content:center;padding:15px;margin-bottom:20px'><h6 style='color:#fff;font-size:15px;font-weight:bold'>الحركات والتأثيرات</h6></div>"
+    },
+    {
+      "id": "enable_scroll_animations",
+      "type": "boolean",
+      "format": "switch",
+      "label": "تفعيل ظهور العناصر عند التمرير",
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": true,
+      "required": false,
+      "description": "تظهر أقسام الصفحة الرئيسية بحركة ناعمة أثناء التمرير. تتوقف تلقائياً لمن يفضّل تقليل الحركة."
+    },
+    {
+      "id": "animation_style",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "نوع حركة الظهور",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "صعود وتلاشي",
+          "value": "fade-up",
+          "key": "animation-style-fade-up"
+        }
+      ],
+      "options": [
+        {
+          "label": "صعود وتلاشي",
+          "value": "fade-up",
+          "key": "animation-style-fade-up"
+        },
+        {
+          "label": "تلاشي",
+          "value": "fade",
+          "key": "animation-style-fade"
+        },
+        {
+          "label": "تكبير",
+          "value": "zoom",
+          "key": "animation-style-zoom"
+        },
+        {
+          "label": "انزلاق من الجانب",
+          "value": "slide",
+          "key": "animation-style-slide"
+        }
+      ]
+    },
+    {
+      "id": "card_hover_effect",
+      "type": "boolean",
+      "format": "switch",
+      "label": "رفع بطاقة المنتج عند مرور الماوس",
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "enable_back_to_top",
+      "type": "boolean",
+      "format": "switch",
+      "label": "زر العودة للأعلى",
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "enable_scroll_progress",
+      "type": "boolean",
+      "format": "switch",
+      "label": "شريط تقدم التمرير أعلى الصفحة",
+      "icon": "sicon-toggle-off",
+      "value": false,
+      "selected": false,
+      "required": false
     }
   ],
   "components": [
@@ -2257,6 +2348,490 @@
           "searchable": true,
           "minLength": 1,
           "maxLength": 10
+        }
+      ]
+    },
+    {
+      "key": "04eafb45-9436-4ee2-b460-aebeba454596",
+      "title": {
+        "en": "Scrolling announcement bar",
+        "ar": "شريط إعلانات متحرك"
+      },
+      "icon": "sicon-megaphone",
+      "path": "home.announcement-marquee",
+      "fields": [
+        {
+          "id": "items",
+          "key": "bb861639-0293-4fcc-adce-614c59f8214e",
+          "type": "collection",
+          "format": "collection",
+          "label": "الرسائل",
+          "item_label": "رسالة",
+          "icon": "sicon-list-add",
+          "value": [
+            {
+              "items.text": "شحن مجاني للطلبات فوق 200 ر.س"
+            },
+            {
+              "items.text": "خصم 10% على أول طلب"
+            },
+            {
+              "items.text": "استرجاع مجاني خلال 14 يوم"
+            }
+          ],
+          "fields": [
+            {
+              "id": "items.text",
+              "type": "string",
+              "format": "text",
+              "label": "نص الرسالة",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "multilanguage": true,
+              "required": false,
+              "placeholder": "شحن مجاني للطلبات فوق 200 ر.س",
+              "key": "048bbebe-424c-4c65-b0ee-e59ea355973f"
+            }
+          ],
+          "required": false,
+          "minLength": 1,
+          "maxLength": 10
+        },
+        {
+          "id": "background_color",
+          "type": "string",
+          "format": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-color-palette",
+          "value": "#111827",
+          "required": false
+        },
+        {
+          "id": "text_color",
+          "type": "string",
+          "format": "color",
+          "label": "لون النص",
+          "icon": "sicon-color-palette",
+          "value": "#ffffff",
+          "required": false
+        },
+        {
+          "id": "speed",
+          "type": "number",
+          "format": "integer",
+          "label": "مدة الدورة بالثواني (أقل = أسرع)",
+          "icon": "sicon-pencil-ruler",
+          "value": 30,
+          "minimum": 8,
+          "maximum": 120,
+          "required": false
+        },
+        {
+          "id": "pause_on_hover",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إيقاف الحركة عند مرور الماوس",
+          "icon": "sicon-toggle-off",
+          "value": true,
+          "selected": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "e88b60c0-f286-47b9-bbba-da54438c8bdd",
+      "title": {
+        "en": "Hero banner",
+        "ar": "بانر رئيسي"
+      },
+      "icon": "sicon-image",
+      "path": "home.hero-banner",
+      "fields": [
+        {
+          "id": "image",
+          "type": "string",
+          "format": "image",
+          "label": "صورة الخلفية",
+          "description": "المقاس المناسب 1920×800 بكسل",
+          "icon": "sicon-image",
+          "value": null,
+          "required": false
+        },
+        {
+          "id": "image_alt",
+          "type": "string",
+          "format": "text",
+          "label": "النص البديل للصورة (مهم لمحركات البحث)",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان الرئيسي",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "subtitle",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص الفرعي",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "button_text",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر الأول",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "button_url",
+          "type": "string",
+          "format": "url",
+          "label": "رابط الزر الأول",
+          "icon": "sicon-link",
+          "value": null,
+          "placeholder": "https://",
+          "required": false
+        },
+        {
+          "id": "second_button_text",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر الثاني",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "second_button_url",
+          "type": "string",
+          "format": "url",
+          "label": "رابط الزر الثاني",
+          "icon": "sicon-link",
+          "value": null,
+          "placeholder": "https://",
+          "required": false
+        },
+        {
+          "id": "overlay",
+          "type": "number",
+          "format": "integer",
+          "label": "عتامة الطبقة الداكنة (0 – 90)",
+          "icon": "sicon-pencil-ruler",
+          "value": 35,
+          "minimum": 0,
+          "maximum": 90,
+          "required": false
+        },
+        {
+          "id": "text_color",
+          "type": "string",
+          "format": "color",
+          "label": "لون النص",
+          "icon": "sicon-color-palette",
+          "value": "#ffffff",
+          "required": false
+        },
+        {
+          "id": "align_center",
+          "type": "boolean",
+          "format": "switch",
+          "label": "توسيط المحتوى",
+          "icon": "sicon-toggle-off",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "tall",
+          "type": "boolean",
+          "format": "switch",
+          "label": "ارتفاع كبير",
+          "icon": "sicon-toggle-off",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "in_container",
+          "type": "boolean",
+          "format": "switch",
+          "label": "عرض داخل حاوية بزوايا دائرية",
+          "icon": "sicon-toggle-off",
+          "value": false,
+          "selected": false,
+          "required": false
+        },
+        {
+          "id": "zoom_effect",
+          "type": "boolean",
+          "format": "switch",
+          "label": "تأثير تكبير الصورة عند التحميل",
+          "icon": "sicon-toggle-off",
+          "value": true,
+          "selected": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "b0cf4b50-92a2-4732-bcc4-10631fff4937",
+      "title": {
+        "en": "Countdown offer",
+        "ar": "عرض بعدّاد تنازلي"
+      },
+      "icon": "sicon-clock",
+      "path": "home.countdown-offer",
+      "fields": [
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان العرض",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "description",
+          "type": "string",
+          "format": "textarea",
+          "label": "وصف العرض",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "end_date",
+          "type": "string",
+          "format": "text",
+          "label": "تاريخ ووقت الانتهاء",
+          "description": "بالصيغة: 2026-12-31T23:59",
+          "placeholder": "2026-12-31T23:59",
+          "icon": "sicon-calendar",
+          "value": null,
+          "required": true
+        },
+        {
+          "id": "button_text",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "button_url",
+          "type": "string",
+          "format": "url",
+          "label": "رابط الزر",
+          "icon": "sicon-link",
+          "value": null,
+          "placeholder": "https://",
+          "required": false
+        },
+        {
+          "id": "background_color",
+          "type": "string",
+          "format": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-color-palette",
+          "value": "#be123c",
+          "required": false
+        },
+        {
+          "id": "text_color",
+          "type": "string",
+          "format": "color",
+          "label": "لون النص",
+          "icon": "sicon-color-palette",
+          "value": "#ffffff",
+          "required": false
+        },
+        {
+          "id": "hide_when_ended",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إخفاء العنصر بعد انتهاء العرض",
+          "icon": "sicon-toggle-off",
+          "value": true,
+          "selected": true,
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "6d168422-d484-4da1-a1d2-9d11a0ea47d8",
+      "title": {
+        "en": "Trust badges",
+        "ar": "مميزات المتجر"
+      },
+      "icon": "sicon-shield-check",
+      "path": "home.trust-badges",
+      "fields": [
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "items",
+          "key": "426888fb-6e23-44f6-ac2a-f4803ef8b854",
+          "type": "collection",
+          "format": "collection",
+          "label": "المميزات",
+          "item_label": "ميزة",
+          "icon": "sicon-list-add",
+          "value": [
+            {
+              "items.icon": "sicon-shipping-fast",
+              "items.title": "شحن سريع",
+              "items.text": "توصيل لجميع المدن"
+            },
+            {
+              "items.icon": "sicon-credit-card",
+              "items.title": "دفع آمن",
+              "items.text": "طرق دفع متعددة ومشفرة"
+            },
+            {
+              "items.icon": "sicon-refresh",
+              "items.title": "استرجاع سهل",
+              "items.text": "خلال 14 يوماً"
+            },
+            {
+              "items.icon": "sicon-headset",
+              "items.title": "دعم متواصل",
+              "items.text": "نرد على استفسارك بسرعة"
+            }
+          ],
+          "fields": [
+            {
+              "id": "items.icon",
+              "type": "string",
+              "format": "icon",
+              "label": "الأيقونة",
+              "icon": "sicon-image",
+              "value": null,
+              "required": false,
+              "key": "b6f4c01d-fe72-4c4e-83e3-1a4ccc83d272"
+            },
+            {
+              "id": "items.title",
+              "type": "string",
+              "format": "text",
+              "label": "العنوان",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "multilanguage": true,
+              "required": false,
+              "key": "3bfa8628-1f7f-48ca-a5ed-75988d3bd860"
+            },
+            {
+              "id": "items.text",
+              "type": "string",
+              "format": "text",
+              "label": "الوصف",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "multilanguage": true,
+              "required": false,
+              "key": "1b224ebf-b45b-4a5d-88fc-81905ccb9bfe"
+            }
+          ],
+          "required": false,
+          "minLength": 1,
+          "maxLength": 8
+        }
+      ]
+    },
+    {
+      "key": "9db721fd-fe07-449f-809f-8446b33076cd",
+      "title": {
+        "en": "FAQ",
+        "ar": "الأسئلة الشائعة"
+      },
+      "icon": "sicon-help-circle",
+      "path": "home.faq-accordion",
+      "fields": [
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان القسم",
+          "icon": "sicon-format-text-alt",
+          "value": null,
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "items",
+          "key": "10b53f47-b78c-48df-8949-7dca40e71e73",
+          "type": "collection",
+          "format": "collection",
+          "label": "الأسئلة",
+          "item_label": "سؤال",
+          "icon": "sicon-list-add",
+          "value": [
+            {
+              "items.question": "كم يستغرق التوصيل؟",
+              "items.answer": "من 2 إلى 5 أيام عمل حسب المدينة."
+            },
+            {
+              "items.question": "هل يمكن استرجاع المنتج؟",
+              "items.answer": "نعم خلال 14 يوماً من الاستلام."
+            }
+          ],
+          "fields": [
+            {
+              "id": "items.question",
+              "type": "string",
+              "format": "text",
+              "label": "السؤال",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "multilanguage": true,
+              "required": false,
+              "key": "01fd0bce-4b7b-4ad3-af69-e32b6d12ff80"
+            },
+            {
+              "id": "items.answer",
+              "type": "string",
+              "format": "textarea",
+              "label": "الإجابة",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "multilanguage": true,
+              "required": false,
+              "key": "ba05b56b-81b3-4776-97fd-da2cf0e9fa68"
+            }
+          ],
+          "required": false,
+          "minLength": 1,
+          "maxLength": 20
         }
       ]
     }

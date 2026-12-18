@@ -22,6 +22,9 @@ import {
   SliderProductsWithHeader,
   EnhancedSquareBanners,
 } from './components/home';
+import './components/home/newBlocks';
+import './theme.overrides';
+import { homeBlocks, homeBlockConfigs } from './lib/blockRegistry';
 import { Blog } from './components/home/Blog';
 import {
   FeaturedProductsSpecialOffer,
@@ -77,6 +80,7 @@ registerHomeComponents({
   'slider-products-with-header': SliderProductsWithHeader,
   'enhanced-square-banners': EnhancedSquareBanners,
   blog: Blog,
+  ...homeBlocks(),
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -94,6 +98,7 @@ registerHomeComponentConfig({
   'custom-testimonials': {
     className: 's-block s-block--custom-testimonials s-block--full-bg',
   },
+  ...homeBlockConfigs(),
   // Lazy placements (blocks 4+): reserve the loaded blocks' height and show the
   // same SliderSkeleton the SSR path shows (sized in home-blocks.scss), not the
   // engine's 400px/200px defaults with mismatched skeletons (CLS on scroll-in).

@@ -2,6 +2,7 @@ import { hookRegistry, HookName, type HookContext } from '@salla.sa/twilight-the
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { AddProductToast } from '../components/cart';
 import { DigitalFilesSettings } from '../components/product';
+import { ThemeEffects } from '../components/effects/ThemeEffects';
 
 export function registerThemeHooks() {
   // Register AddProductToast at body:end hook slot. Default on (twilight.json
@@ -15,6 +16,9 @@ export function registerThemeHooks() {
     },
     50
   );
+
+  // Scroll-reveal, card hover, progress bar and back-to-top (all merchant settings).
+  hookRegistry.register(HookName.BODY_END, () => <ThemeEffects />, 60);
 
   // Register DigitalFilesSettings at product:single.description hook slot
   // Receives product from ProductDetails via context prop

@@ -9,3 +9,8 @@ export { PhotosSlider } from './PhotosSlider';
 export { ProductsSlider } from './ProductsSlider';
 export { SliderProductsWithHeader } from './SliderProductsWithHeader';
 export { EnhancedSquareBanners } from './EnhancedSquareBanners';
+export { AnnouncementMarquee } from './AnnouncementMarquee';
+export { HeroBanner } from './HeroBanner';
+export { CountdownOffer } from './CountdownOffer';
+export { TrustBadges } from './TrustBadges';
+export { FaqAccordion } from './FaqAccordion';

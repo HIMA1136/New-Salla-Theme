@@ -1,0 +1,65 @@
+/* Merchant-controlled effects (see components/effects/ThemeEffects.tsx). */
+
+/* Scroll reveal: only hidden once JS has tagged the block as "out". */
+[data-reveal]:not([data-reveal='off']) [data-reveal-state='out'] {
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-reveal='fade-up'] [data-reveal-state='out'] { transform: translateY(32px); }
+[data-reveal='zoom'] [data-reveal-state='out'] { transform: scale(0.94); }
+[data-reveal='slide'] [data-reveal-state='out'] { transform: translateX(-40px); }
+[dir='rtl'] [data-reveal='slide'] [data-reveal-state='out'] { transform: translateX(40px); }
+[data-reveal]:not([data-reveal='off']) [data-reveal-state='in'] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Card hover lift */
+[data-card-hover='on'] .product-entry,
+[data-card-hover='on'] .s-product-card-entry {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  &:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(0, 0, 0, 0.1); }
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  pointer-events: none;
+  span {
+    display: block;
+    height: 100%;
+    background: var(--color-primary);
+    transform-origin: left;
+  }
+}
+[dir='rtl'] .scroll-progress span { transform-origin: right; }
+
+/* Back to top */
+.back-to-top {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 5.5rem;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-primary-reverse, #fff);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  &.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+  &:hover { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal-state] { opacity: 1 !important; transform: none !important; transition: none !important; }
+}

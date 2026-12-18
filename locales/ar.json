@@ -93,5 +93,9 @@
   "blocks.order_options.subtitle": "اختر من الخيارات المتاحة.",
   "blocks.order_options.continue": "متابعة",
   "blocks.order_options.total": "الإجمالي",
-  "blocks.order_options.required_message": "يرجى تعبئة الحقول المطلوبة"
+  "blocks.order_options.required_message": "يرجى تعبئة الحقول المطلوبة",
+  "blocks.countdown.days": "يوم",
+  "blocks.countdown.hours": "ساعة",
+  "blocks.countdown.minutes": "دقيقة",
+  "blocks.countdown.seconds": "ثانية"
 }

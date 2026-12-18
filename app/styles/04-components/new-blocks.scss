@@ -1,0 +1,195 @@
+/* New merchant-editable home blocks: marquee, hero, countdown, trust badges, FAQ. */
+
+/* Announcement marquee */
+.marquee {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+  &__track {
+    display: flex;
+    flex-shrink: 0;
+    min-width: 100%;
+    align-items: center;
+    justify-content: space-around;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
+  }
+  &__item {
+    padding: 0.7rem 2rem;
+    &::after {
+      content: '✦';
+      margin-inline-start: 4rem;
+      opacity: 0.6;
+    }
+  }
+  &--pause:hover &__track { animation-play-state: paused; }
+}
+@keyframes marquee-scroll {
+  to { transform: translateX(-100%); }
+}
+[dir='rtl'] .marquee__track { animation-name: marquee-scroll-rtl; }
+@keyframes marquee-scroll-rtl {
+  to { transform: translateX(100%); }
+}
+
+/* Hero banner */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(320px, 42vw, 560px);
+  overflow: hidden;
+  isolation: isolate;
+  &--tall { min-height: clamp(420px, 62vw, 760px); }
+  &--boxed { border-radius: 1rem; }
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  &--zoom &__bg { animation: hero-zoom 18s ease-out both; }
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(0, 0, 0, var(--hero-overlay, 0.35));
+  }
+  &__content {
+    width: 100%;
+    max-width: 40rem;
+    padding: 3rem 1.5rem;
+    margin-inline: max(1.5rem, calc((100% - 1280px) / 2));
+    animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  &--center { justify-content: center; text-align: center; }
+  &--center &__content { margin-inline: auto; }
+  &__title { font-size: clamp(1.75rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.15; }
+  &__subtitle { margin-top: 0.75rem; font-size: clamp(0.95rem, 2vw, 1.2rem); opacity: 0.92; }
+  &__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  &--center &__actions { justify-content: center; }
+  &__btn {
+    display: inline-flex;
+    padding: 0.75rem 1.75rem;
+    border-radius: 999px;
+    font-weight: 700;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    &:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
+    &--solid { background: var(--color-primary); color: var(--color-primary-reverse, #fff); }
+    &--ghost { border: 2px solid currentColor; }
+  }
+}
+@keyframes hero-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* Countdown offer */
+.countdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding: 1.5rem 2rem;
+  border-radius: 1rem;
+  &__title { font-size: 1.35rem; font-weight: 800; }
+  &__desc { margin-top: 0.25rem; opacity: 0.9; }
+  &__cells { display: flex; gap: 0.6rem; }
+  &__cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 4rem;
+    padding: 0.55rem 0.4rem;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.18);
+    strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    span { font-size: 0.7rem; opacity: 0.85; }
+  }
+  &__btn {
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #111;
+    font-weight: 700;
+    transition: transform 0.25s ease;
+    &:hover { transform: scale(1.05); }
+  }
+}
+
+/* Trust badges */
+.trust {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid #eef0f2;
+    border-radius: 1rem;
+    background: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    &:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08); }
+  }
+  &__icon { font-size: 1.9rem; color: var(--color-primary); }
+  &__title { font-weight: 700; font-size: 0.95rem; }
+  &__text { font-size: 0.8rem; opacity: 0.65; margin-top: 0.15rem; }
+}
+
+/* FAQ */
+.faq {
+  max-width: 52rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 0.6rem;
+  &__item {
+    border: 1px solid #eef0f2;
+    border-radius: 0.9rem;
+    background: #fff;
+    overflow: hidden;
+    transition: box-shadow 0.25s ease;
+    &[open] { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07); }
+  }
+  &__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::after { content: '+'; font-size: 1.4rem; line-height: 1; color: var(--color-primary); transition: transform 0.25s ease; }
+  }
+  &__item[open] &__q::after { transform: rotate(45deg); }
+  &__a { padding: 0 1.25rem 1.1rem; opacity: 0.8; line-height: 1.8; animation: faq-open 0.3s ease both; }
+}
+@keyframes faq-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track, .hero--zoom .hero__bg, .hero__content, .faq__a { animation: none !important; }
+}
+
+/* No layout shift: below-the-fold blocks skip rendering until near the viewport,
+   but keep a reserved size (matches the config heights in newBlocks.ts). */
+.s-block--trust, .s-block--faq, .s-block--countdown {
+  content-visibility: auto;
+}
+.s-block--trust { contain-intrinsic-size: auto 110px; }
+.s-block--faq { contain-intrinsic-size: auto 320px; }
+.s-block--countdown { contain-intrinsic-size: auto 150px; }
+.countdown { min-height: 120px; }
+.hero__bg { aspect-ratio: 12 / 5; }
